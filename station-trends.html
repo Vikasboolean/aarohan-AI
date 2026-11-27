@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F4F5F3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111512" media="(prefers-color-scheme: dark)">
+  <title>Station trends · Race review</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --background: #F4F5F3;
+      --surface: #FFFFFF;
+      --text: #202522;
+      --secondary: #545E58;
+      --muted: #717B75;
+      --separator: #E0E4E0;
+      --accent: #176B5C;
+      --good: #236C4A;
+      --bad: #A74435;
+      --warning: #765719;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #111512;
+        --surface: #1C231F;
+        --text: #F3F5F2;
+        --secondary: #C1C9C3;
+        --muted: #9CA79F;
+        --separator: #354039;
+        --accent: #89D4BF;
+        --good: #77D1A0;
+        --bad: #F0A091;
+        --warning: #E8C770;
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      overflow-x: hidden;
+      background: var(--background);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 390px;
+      min-height: 100vh;
+      min-height: 100svh;
+      margin: 0 auto;
+      background: var(--background);
+    }
+
+    main { padding: calc(18px + env(safe-area-inset-top)) 20px calc(104px + env(safe-area-inset-bottom)); }
+
+    header { margin-bottom: 22px; }
+
+    .eyebrow {
+      margin: 0;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .055em;
+      line-height: 1.4;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 8px 0 5px;
+      font-size: 35px;
+      font-weight: 650;
+      letter-spacing: -.035em;
+      line-height: 1.1;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--secondary);
+      font-size: 15px;
+      line-height: 1.45;
+    }
+
+    .card {
+      margin: 0 0 14px;
+      padding: 18px;
+      border: 1px solid var(--separator);
+      border-radius: 16px;
+      background: var(--surface);
+    }
+
+    .featured-card {
+      position: relative;
+      padding-left: 21px;
+    }
+
+    .featured-card::before {
+      position: absolute;
+      top: 19px;
+      bottom: 19px;
+      left: 0;
+      width: 3px;
+      border-radius: 0 3px 3px 0;
+      background: var(--bad);
+      content: "";
+    }
+
+    .card-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    h2 {
+      margin: 5px 0 0;
+      font-size: 25px;
+      font-weight: 650;
+      letter-spacing: -.03em;
+      line-height: 1.15;
+    }
+
+    .status {
+      display: inline-flex;
+      flex: 0 0 auto;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 650;
+      white-space: nowrap;
+    }
+
+    .status svg { width: 15px; height: 15px; stroke: currentColor; fill: none; }
+
+    .status.bad { color: var(--bad); }
+    .status.good { color: var(--good); }
+
+    .result {
+      margin: 10px 0 0;
+      color: var(--secondary);
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .result strong { color: var(--text); font-variant-numeric: tabular-nums; font-weight: 650; }
+
+    .result strong.bad-text { color: var(--bad); }
+    .result strong.good-text { color: var(--good); }
+
+    figure { margin: 14px 0 0; }
+
+    .chart {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+    }
+
+    .chart text {
+      fill: var(--muted);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+      font-size: 10px;
+    }
+
+    .grid-line {
+      stroke: var(--separator);
+      stroke-width: 1;
+    }
+
+    .median-line {
+      stroke: var(--warning);
+      stroke-dasharray: 4 4;
+      stroke-width: 1.5;
+    }
+
+    .trend-line {
+      fill: none;
+      stroke-width: 3;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .wall-line { stroke: var(--bad); }
+    .sled-line { stroke: var(--good); }
+
+    .wall-point {
+      fill: var(--surface);
+      stroke: var(--bad);
+      stroke-width: 2.5;
+    }
+
+    .sled-point {
+      fill: var(--surface);
+      stroke: var(--good);
+      stroke-width: 2.5;
+    }
+
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 15px;
+      margin: 3px 0 0;
+      color: var(--secondary);
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-line {
+      width: 18px;
+      border-top: 2px solid var(--bad);
+    }
+
+    .legend-dash {
+      width: 18px;
+      border-top: 2px dashed var(--warning);
+    }
+
+    .race-values {
+      margin: 10px 0 0;
+      padding-top: 10px;
+      border-top: 1px solid var(--separator);
+      color: var(--text);
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0;
+      line-height: 1.5;
+    }
+
+    .race-order {
+      margin: 2px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    .disclosure {
+      padding: 0 18px 15px;
+    }
+
+    .disclosure-summary {
+      display: flex;
+      min-height: 64px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      list-style: none;
+    }
+
+    .disclosure-summary::-webkit-details-marker { display: none; }
+    .disclosure-summary::marker { content: ""; }
+
+    .disclosure-chevron {
+      width: 17px;
+      height: 17px;
+      flex: 0 0 auto;
+      stroke: var(--muted);
+      stroke-width: 1.8;
+      fill: none;
+      transition: transform 160ms ease;
+    }
+
+    .disclosure[open] .disclosure-chevron { transform: rotate(90deg); }
+
+    .detail-link {
+      display: flex;
+      min-height: 52px;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px solid var(--separator);
+      color: var(--accent);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .detail-link svg { width: 16px; height: 16px; stroke: currentColor; stroke-width: 1.8; fill: none; }
+
+    .detail-link:focus-visible,
+    .disclosure-summary:focus-visible,
+    .tab:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .tab-bar {
+      position: fixed;
+      z-index: 2;
+      right: 0;
+      bottom: 0;
+      left: 50%;
+      display: flex;
+      width: 100%;
+      max-width: 390px;
+      justify-content: space-around;
+      transform: translateX(-50%);
+      border-top: 1px solid var(--separator);
+      background: var(--surface);
+      padding: 5px 12px calc(5px + env(safe-area-inset-bottom));
+    }
+
+    .tab {
+      display: flex;
+      min-width: 76px;
+      min-height: 50px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.2;
+      text-decoration: none;
+    }
+
+    .tab svg { width: 19px; height: 19px; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+
+    .tab[aria-current="page"] { color: var(--accent); font-weight: 650; }
+
+    @media (max-width: 350px) {
+      main { padding-right: 16px; padding-left: 16px; }
+      .card { padding-right: 15px; padding-left: 15px; }
+      .featured-card { padding-left: 18px; }
+      .disclosure { padding-right: 15px; padding-left: 15px; }
+      .tab { min-width: 68px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <main>
+      <header>
+        <p class="eyebrow">Yesterday · Race review</p>
+        <h1>Station trends</h1>
+        <p class="subtitle">Five races · oldest to latest</p>
+      </header>
+
+      <section class="card featured-card" aria-labelledby="wall-balls-heading">
+        <div class="card-heading">
+          <div>
+            <p class="eyebrow">100 reps</p>
+            <h2 id="wall-balls-heading">Wall Balls</h2>
+          </div>
+          <span class="status bad">
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M2 12 6 8l3 2 5-6"></path>
+              <path d="M10 4h4v4"></path>
+            </svg>
+            Getting slower
+          </span>
+        </div>
+        <p class="result"><strong>7:12</strong> last race · <strong class="bad-text">+1:14 slower</strong> than the 5:58 age-group median</p>
+
+        <figure>
+          <svg class="chart" viewBox="0 0 340 126" role="img" aria-labelledby="wall-chart-title wall-chart-desc">
+            <title id="wall-chart-title">Wall Balls time across five races</title>
+            <desc id="wall-chart-desc">Times rise from 6 minutes 20 seconds to 7 minutes 12 seconds. The age-group median is 5 minutes 58 seconds.</desc>
+            <line class="grid-line" x1="38" y1="17" x2="318" y2="17"></line>
+            <line class="grid-line" x1="38" y1="98" x2="318" y2="98"></line>
+            <line class="median-line" x1="38" y1="88" x2="318" y2="88"></line>
+            <text x="0" y="20">7:12</text>
+            <text x="0" y="91">5:58</text>
+            <text x="38" y="12">Longer time ↑</text>
+            <polyline class="trend-line wall-line" points="45,67 110,53 175,40 240,27 305,17"></polyline>
+            <circle class="wall-point" cx="45" cy="67" r="4"></circle>
+            <circle class="wall-point" cx="110" cy="53" r="4"></circle>
+            <circle class="wall-point" cx="175" cy="40" r="4"></circle>
+            <circle class="wall-point" cx="240" cy="27" r="4"></circle>
+            <circle class="wall-point" cx="305" cy="17" r="4"></circle>
+            <text x="38" y="117">5 races ago</text>
+            <text x="271" y="117">Last race</text>
+          </svg>
+          <figcaption class="chart-legend">
+            <span class="legend-item"><span class="legend-line" aria-hidden="true"></span>Race time</span>
+            <span class="legend-item"><span class="legend-dash" aria-hidden="true"></span>Age-group median</span>
+          </figcaption>
+        </figure>
+        <p class="race-values">6:20 → 6:35 → 6:48 → 7:02 → 7:12</p>
+        <p class="race-order">52 seconds slower from first race to last.</p>
+        <a class="detail-link" href="next-focus.html">
+          <span>Why Wall Balls comes first</span>
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <path d="m7 4 6 6-6 6"></path>
+          </svg>
+        </a>
+      </section>
+
+      <details class="card disclosure" id="sled-push">
+        <summary class="disclosure-summary">
+          <div>
+            <div class="card-heading">
+              <div>
+                <p class="eyebrow">50 m</p>
+                <h2 id="sled-heading">Sled Push</h2>
+              </div>
+              <span class="status good">
+                <svg viewBox="0 0 16 16" aria-hidden="true">
+                  <path d="M2 4 6 8l3-2 5 6"></path>
+                  <path d="M10 12h4V8"></path>
+                </svg>
+                Improving
+              </span>
+            </div>
+            <p class="result"><strong>3:40</strong> last race · <strong class="bad-text">+1:06 slower</strong> than the 2:34 age-group median</p>
+          </div>
+          <svg class="disclosure-chevron" viewBox="0 0 20 20" aria-hidden="true">
+            <path d="m7 4 6 6-6 6"></path>
+          </svg>
+        </summary>
+
+        <figure>
+          <svg class="chart" viewBox="0 0 340 126" role="img" aria-labelledby="sled-chart-title sled-chart-desc">
+            <title id="sled-chart-title">Sled Push time across five races</title>
+            <desc id="sled-chart-desc">Times improve from 4 minutes 10 seconds to 3 minutes 40 seconds. The age-group median is 2 minutes 34 seconds.</desc>
+            <line class="grid-line" x1="38" y1="17" x2="318" y2="17"></line>
+            <line class="grid-line" x1="38" y1="98" x2="318" y2="98"></line>
+            <text x="0" y="20">4:10</text>
+            <text x="0" y="101">3:40</text>
+            <text x="38" y="12">Longer time ↑</text>
+            <polyline class="trend-line sled-line" points="45,17 110,49 175,66 240,82 305,98"></polyline>
+            <circle class="sled-point" cx="45" cy="17" r="4"></circle>
+            <circle class="sled-point" cx="110" cy="49" r="4"></circle>
+            <circle class="sled-point" cx="175" cy="66" r="4"></circle>
+            <circle class="sled-point" cx="240" cy="82" r="4"></circle>
+            <circle class="sled-point" cx="305" cy="98" r="4"></circle>
+            <text x="38" y="117">5 races ago</text>
+            <text x="271" y="117">Last race</text>
+          </svg>
+        </figure>
+        <p class="race-values">4:10 → 3:58 → 3:52 → 3:46 → 3:40</p>
+        <p class="race-order">30 seconds faster from first race to last.</p>
+      </details>
+
+    </main>
+
+    <nav class="tab-bar" aria-label="Main navigation">
+      <a class="tab" href="morning-after-summary.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4m1 1h12l-2 4 2 4H6"></path></svg>
+        <span>Race</span>
+      </a>
+      <a class="tab" href="station-trends.html" aria-current="page">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h16m-13-4 4-4 3 2 5-6"></path></svg>
+        <span>Trends</span>
+      </a>
+      <a class="tab" href="next-focus.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="3"></circle><path d="M12 2v2m10 8h-2"></path></svg>
+        <span>Focus</span>
+      </a>
+    </nav>
+  </div>
+</body>
+</html>
