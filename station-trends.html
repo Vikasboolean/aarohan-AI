@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -36,7 +37,9 @@
       }
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
     body {
       margin: 0;
@@ -56,9 +59,13 @@
       background: var(--background);
     }
 
-    main { padding: calc(18px + env(safe-area-inset-top)) 20px calc(104px + env(safe-area-inset-bottom)); }
+    main {
+      padding: calc(18px + env(safe-area-inset-top)) 20px calc(104px + env(safe-area-inset-bottom));
+    }
 
-    header { margin-bottom: 22px; }
+    header {
+      margin-bottom: 22px;
+    }
 
     .eyebrow {
       margin: 0;
@@ -134,10 +141,20 @@
       white-space: nowrap;
     }
 
-    .status svg { width: 15px; height: 15px; stroke: currentColor; fill: none; }
+    .status svg {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+      fill: none;
+    }
 
-    .status.bad { color: var(--bad); }
-    .status.good { color: var(--good); }
+    .status.bad {
+      color: var(--bad);
+    }
+
+    .status.good {
+      color: var(--good);
+    }
 
     .result {
       margin: 10px 0 0;
@@ -146,12 +163,23 @@
       line-height: 1.45;
     }
 
-    .result strong { color: var(--text); font-variant-numeric: tabular-nums; font-weight: 650; }
+    .result strong {
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      font-weight: 650;
+    }
 
-    .result strong.bad-text { color: var(--bad); }
-    .result strong.good-text { color: var(--good); }
+    .result strong.bad-text {
+      color: var(--bad);
+    }
 
-    figure { margin: 14px 0 0; }
+    .result strong.good-text {
+      color: var(--good);
+    }
+
+    figure {
+      margin: 14px 0 0;
+    }
 
     .chart {
       display: block;
@@ -184,8 +212,13 @@
       stroke-linejoin: round;
     }
 
-    .wall-line { stroke: var(--bad); }
-    .sled-line { stroke: var(--good); }
+    .wall-line {
+      stroke: var(--bad);
+    }
+
+    .sled-line {
+      stroke: var(--good);
+    }
 
     .wall-point {
       fill: var(--surface);
@@ -257,8 +290,13 @@
       list-style: none;
     }
 
-    .disclosure-summary::-webkit-details-marker { display: none; }
-    .disclosure-summary::marker { content: ""; }
+    .disclosure-summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .disclosure-summary::marker {
+      content: "";
+    }
 
     .disclosure-chevron {
       width: 17px;
@@ -270,7 +308,9 @@
       transition: transform 160ms ease;
     }
 
-    .disclosure[open] .disclosure-chevron { transform: rotate(90deg); }
+    .disclosure[open] .disclosure-chevron {
+      transform: rotate(90deg);
+    }
 
     .detail-link {
       display: flex;
@@ -286,7 +326,13 @@
       text-decoration: none;
     }
 
-    .detail-link svg { width: 16px; height: 16px; stroke: currentColor; stroke-width: 1.8; fill: none; }
+    .detail-link svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      fill: none;
+    }
 
     .detail-link:focus-visible,
     .disclosure-summary:focus-visible,
@@ -326,19 +372,48 @@
       text-decoration: none;
     }
 
-    .tab svg { width: 19px; height: 19px; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .tab svg {
+      width: 19px;
+      height: 19px;
+      stroke: currentColor;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+    }
 
-    .tab[aria-current="page"] { color: var(--accent); font-weight: 650; }
+    .tab[aria-current="page"] {
+      color: var(--accent);
+      font-weight: 650;
+    }
 
     @media (max-width: 350px) {
-      main { padding-right: 16px; padding-left: 16px; }
-      .card { padding-right: 15px; padding-left: 15px; }
-      .featured-card { padding-left: 18px; }
-      .disclosure { padding-right: 15px; padding-left: 15px; }
-      .tab { min-width: 68px; }
+      main {
+        padding-right: 16px;
+        padding-left: 16px;
+      }
+
+      .card {
+        padding-right: 15px;
+        padding-left: 15px;
+      }
+
+      .featured-card {
+        padding-left: 18px;
+      }
+
+      .disclosure {
+        padding-right: 15px;
+        padding-left: 15px;
+      }
+
+      .tab {
+        min-width: 68px;
+      }
     }
   </style>
 </head>
+
 <body>
   <div class="app">
     <main>
@@ -362,12 +437,14 @@
             Getting slower
           </span>
         </div>
-        <p class="result"><strong>7:12</strong> last race · <strong class="bad-text">+1:14 slower</strong> than the 5:58 age-group median</p>
+        <p class="result"><strong>7:12</strong> last race · <strong class="bad-text">+1:14 slower</strong> than the 5:58
+          age-group median</p>
 
         <figure>
           <svg class="chart" viewBox="0 0 340 126" role="img" aria-labelledby="wall-chart-title wall-chart-desc">
             <title id="wall-chart-title">Wall Balls time across five races</title>
-            <desc id="wall-chart-desc">Times rise from 6 minutes 20 seconds to 7 minutes 12 seconds. The age-group median is 5 minutes 58 seconds.</desc>
+            <desc id="wall-chart-desc">Times rise from 6 minutes 20 seconds to 7 minutes 12 seconds. The age-group
+              median is 5 minutes 58 seconds.</desc>
             <line class="grid-line" x1="38" y1="17" x2="318" y2="17"></line>
             <line class="grid-line" x1="38" y1="98" x2="318" y2="98"></line>
             <line class="median-line" x1="38" y1="88" x2="318" y2="88"></line>
@@ -414,7 +491,8 @@
                 Improving
               </span>
             </div>
-            <p class="result"><strong>3:40</strong> last race · <strong class="bad-text">+1:06 slower</strong> than the 2:34 age-group median</p>
+            <p class="result"><strong>3:40</strong> last race · <strong class="bad-text">+1:06 slower</strong> than the
+              2:34 age-group median</p>
           </div>
           <svg class="disclosure-chevron" viewBox="0 0 20 20" aria-hidden="true">
             <path d="m7 4 6 6-6 6"></path>
@@ -424,7 +502,8 @@
         <figure>
           <svg class="chart" viewBox="0 0 340 126" role="img" aria-labelledby="sled-chart-title sled-chart-desc">
             <title id="sled-chart-title">Sled Push time across five races</title>
-            <desc id="sled-chart-desc">Times improve from 4 minutes 10 seconds to 3 minutes 40 seconds. The age-group median is 2 minutes 34 seconds.</desc>
+            <desc id="sled-chart-desc">Times improve from 4 minutes 10 seconds to 3 minutes 40 seconds. The age-group
+              median is 2 minutes 34 seconds.</desc>
             <line class="grid-line" x1="38" y1="17" x2="318" y2="17"></line>
             <line class="grid-line" x1="38" y1="98" x2="318" y2="98"></line>
             <text x="0" y="20">4:10</text>
@@ -448,18 +527,27 @@
 
     <nav class="tab-bar" aria-label="Main navigation">
       <a class="tab" href="morning-after-summary.html">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4m1 1h12l-2 4 2 4H6"></path></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M5 21V4m1 1h12l-2 4 2 4H6"></path>
+        </svg>
         <span>Race</span>
       </a>
       <a class="tab" href="station-trends.html" aria-current="page">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h16m-13-4 4-4 3 2 5-6"></path></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 19V5M4 19h16m-13-4 4-4 3 2 5-6"></path>
+        </svg>
         <span>Trends</span>
       </a>
       <a class="tab" href="next-focus.html">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="3"></circle><path d="M12 2v2m10 8h-2"></path></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="8"></circle>
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M12 2v2m10 8h-2"></path>
+        </svg>
         <span>Focus</span>
       </a>
     </nav>
   </div>
 </body>
+
 </html>

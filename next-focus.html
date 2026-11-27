@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -36,7 +37,9 @@
       }
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
     body {
       margin: 0;
@@ -56,9 +59,13 @@
       background: var(--background);
     }
 
-    main { padding: calc(18px + env(safe-area-inset-top)) 20px calc(104px + env(safe-area-inset-bottom)); }
+    main {
+      padding: calc(18px + env(safe-area-inset-top)) 20px calc(104px + env(safe-area-inset-bottom));
+    }
 
-    header { margin-bottom: 22px; }
+    header {
+      margin-bottom: 22px;
+    }
 
     .eyebrow {
       margin: 0;
@@ -184,8 +191,13 @@
       list-style: none;
     }
 
-    .evidence-summary::-webkit-details-marker { display: none; }
-    .evidence-summary::marker { content: ""; }
+    .evidence-summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .evidence-summary::marker {
+      content: "";
+    }
 
     .evidence-title {
       margin: 0;
@@ -205,7 +217,9 @@
       transition: transform 160ms ease;
     }
 
-    .evidence-card[open] .chevron { transform: rotate(90deg); }
+    .evidence-card[open] .chevron {
+      transform: rotate(90deg);
+    }
 
     .evidence-list {
       display: grid;
@@ -226,7 +240,10 @@
       line-height: 1.45;
     }
 
-    .evidence-list strong { color: var(--text); font-weight: 600; }
+    .evidence-list strong {
+      color: var(--text);
+      font-weight: 600;
+    }
 
     .evidence-number {
       flex: 0 0 auto;
@@ -237,7 +254,9 @@
       line-height: 1.8;
     }
 
-    .evidence-list p { margin: 0; }
+    .evidence-list p {
+      margin: 0;
+    }
 
     .transition-card {
       padding: 0 16px;
@@ -343,21 +362,52 @@
       text-decoration: none;
     }
 
-    .tab svg { width: 19px; height: 19px; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .tab svg {
+      width: 19px;
+      height: 19px;
+      stroke: currentColor;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+    }
 
-    .tab[aria-current="page"] { color: var(--accent); font-weight: 650; }
+    .tab[aria-current="page"] {
+      color: var(--accent);
+      font-weight: 650;
+    }
 
-    .evidence-summary:focus-visible { outline-offset: -2px; }
+    .evidence-summary:focus-visible {
+      outline-offset: -2px;
+    }
 
     @media (max-width: 350px) {
-      main { padding-right: 16px; padding-left: 16px; }
-      .card { padding-right: 15px; padding-left: 15px; }
-      .priority { padding-left: 18px; }
-      .evidence-card { padding-right: 15px; padding-left: 15px; }
-      .tab { min-width: 68px; }
+      main {
+        padding-right: 16px;
+        padding-left: 16px;
+      }
+
+      .card {
+        padding-right: 15px;
+        padding-left: 15px;
+      }
+
+      .priority {
+        padding-left: 18px;
+      }
+
+      .evidence-card {
+        padding-right: 15px;
+        padding-left: 15px;
+      }
+
+      .tab {
+        min-width: 68px;
+      }
     }
   </style>
 </head>
+
 <body>
   <div class="app">
     <main>
@@ -406,7 +456,8 @@
           </li>
           <li>
             <span class="evidence-number">02</span>
-            <p>Sled Push still has a <strong>+1:06 gap</strong>, but its time has improved by 30 seconds across those races.</p>
+            <p>Sled Push still has a <strong>+1:06 gap</strong>, but its time has improved by 30 seconds across those
+              races.</p>
           </li>
         </ol>
       </details>
@@ -428,18 +479,27 @@
 
     <nav class="tab-bar" aria-label="Main navigation">
       <a class="tab" href="morning-after-summary.html">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4m1 1h12l-2 4 2 4H6"></path></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M5 21V4m1 1h12l-2 4 2 4H6"></path>
+        </svg>
         <span>Race</span>
       </a>
       <a class="tab" href="station-trends.html">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h16m-13-4 4-4 3 2 5-6"></path></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 19V5M4 19h16m-13-4 4-4 3 2 5-6"></path>
+        </svg>
         <span>Trends</span>
       </a>
       <a class="tab" href="next-focus.html" aria-current="page">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="3"></circle><path d="M12 2v2m10 8h-2"></path></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="8"></circle>
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M12 2v2m10 8h-2"></path>
+        </svg>
         <span>Focus</span>
       </a>
     </nav>
   </div>
 </body>
+
 </html>

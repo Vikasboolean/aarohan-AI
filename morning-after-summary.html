@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -34,7 +35,9 @@
       }
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
     body {
       margin: 0;
@@ -333,14 +336,31 @@
     }
 
     @media (max-width: 350px) {
-      main { padding-right: 16px; padding-left: 16px; }
-      .card { padding-right: 15px; padding-left: 15px; }
-      .focus-card { padding-left: 18px; }
-      .detail-value strong { font-size: 15px; }
-      .tab { min-width: 68px; }
+      main {
+        padding-right: 16px;
+        padding-left: 16px;
+      }
+
+      .card {
+        padding-right: 15px;
+        padding-left: 15px;
+      }
+
+      .focus-card {
+        padding-left: 18px;
+      }
+
+      .detail-value strong {
+        font-size: 15px;
+      }
+
+      .tab {
+        min-width: 68px;
+      }
     }
   </style>
 </head>
+
 <body>
   <div class="app">
     <main>
@@ -408,18 +428,27 @@
 
     <nav class="tab-bar" aria-label="Main navigation">
       <a class="tab" href="morning-after-summary.html" aria-current="page">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4m1 1h12l-2 4 2 4H6"></path></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M5 21V4m1 1h12l-2 4 2 4H6"></path>
+        </svg>
         <span>Race</span>
       </a>
       <a class="tab" href="station-trends.html">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h16m-13-4 4-4 3 2 5-6"></path></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 19V5M4 19h16m-13-4 4-4 3 2 5-6"></path>
+        </svg>
         <span>Trends</span>
       </a>
       <a class="tab" href="next-focus.html">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="3"></circle><path d="M12 2v2m10 8h-2"></path></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="8"></circle>
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M12 2v2m10 8h-2"></path>
+        </svg>
         <span>Focus</span>
       </a>
     </nav>
   </div>
 </body>
+
 </html>
