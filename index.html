@@ -1,152 +1,519 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>aarohan-AI — UI/UX Design Screens</title>
-    <style>
-        :root {
-            --bg: #0b0f17;
-            --card: #131a29;
-            --card-hover: #1a2337;
-            --border: #243049;
-            --text: #f1f5f9;
-            --muted: #94a3b8;
-            --accent: #38bdf8;
-        }
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F4F5F3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111512" media="(prefers-color-scheme: dark)">
+  <title>Race review · Aarohan</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --background: #F4F5F3;
+      --surface: #FFFFFF;
+      --text: #202522;
+      --secondary: #545E58;
+      --muted: #717B75;
+      --separator: #E0E4E0;
+      --accent: #176B5C;
+      --bad: #A74435;
+      --warning: #765719;
+    }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #111512;
+        --surface: #1C231F;
+        --text: #F3F5F2;
+        --secondary: #C1C9C3;
+        --muted: #9CA79F;
+        --separator: #354039;
+        --accent: #89D4BF;
+        --bad: #F0A091;
+        --warning: #E8C770;
+      }
+    }
 
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 2rem 1.25rem;
-        }
+    * { box-sizing: border-box; }
 
-        .container {
-            width: 100%;
-            max-width: 760px;
-        }
+    body {
+      margin: 0;
+      overflow-x: hidden;
+      background: var(--background);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
 
-        header {
-            margin-bottom: 2rem;
-        }
+    .app {
+      width: 100%;
+      max-width: 390px;
+      min-height: 100vh;
+      min-height: 100svh;
+      margin: 0 auto;
+      background: var(--background);
+    }
 
-        .badge {
-            display: inline-block;
-            font-size: 0.75rem;
-            font-weight: 600;
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
-            color: var(--accent);
-            background: rgba(56, 189, 248, 0.12);
-            border: 1px solid rgba(56, 189, 248, 0.28);
-            padding: 0.3rem 0.7rem;
-            border-radius: 999px;
-            margin-bottom: 0.85rem;
-        }
+    main {
+      padding: calc(18px + env(safe-area-inset-top)) 20px calc(104px + env(safe-area-inset-bottom));
+    }
 
-        h1 {
-            font-size: 2rem;
-            font-weight: 700;
-            letter-spacing: -0.02em;
-            margin-bottom: 0.45rem;
-        }
+    header { margin-bottom: 22px; }
 
-        p.subtitle {
-            color: var(--muted);
-            font-size: 1rem;
-            line-height: 1.5;
-        }
+    .eyebrow {
+      margin: 0;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .055em;
+      line-height: 1.4;
+      text-transform: uppercase;
+    }
 
-        .grid {
-            display: grid;
-            gap: 1rem;
-        }
+    h1 {
+      margin: 8px 0 5px;
+      font-size: 35px;
+      font-weight: 650;
+      letter-spacing: -.035em;
+      line-height: 1.1;
+    }
 
-        a.card {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 1rem;
-            text-decoration: none;
-            color: inherit;
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 1.25rem 1.4rem;
-            transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
-        }
+    .subtitle {
+      margin: 0;
+      color: var(--secondary);
+      font-size: 15px;
+      line-height: 1.45;
+    }
 
-        a.card:hover {
-            background: var(--card-hover);
-            border-color: var(--accent);
-            transform: translateY(-2px);
-        }
+    .card {
+      margin: 0 0 14px;
+      border: 1px solid var(--separator);
+      border-radius: 16px;
+      background: var(--surface);
+    }
 
-        .card-title {
-            font-size: 1.1rem;
-            font-weight: 600;
-            margin-bottom: 0.25rem;
-        }
+    .focus-card {
+      position: relative;
+      padding: 19px 18px 0 21px;
+    }
 
-        .card-desc {
-            font-size: 0.9rem;
-            color: var(--muted);
-        }
+    .focus-card::before {
+      position: absolute;
+      top: 19px;
+      bottom: 19px;
+      left: 0;
+      width: 3px;
+      border-radius: 0 3px 3px 0;
+      background: var(--bad);
+      content: "";
+    }
 
-        .arrow {
-            font-size: 1.25rem;
-            color: var(--accent);
-            flex-shrink: 0;
-        }
-    </style>
+    .priority-topline,
+    .focus-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .focus-heading {
+      min-height: 34px;
+      margin-top: 12px;
+    }
+
+    .trend-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--bad);
+      font-size: 12px;
+      font-weight: 650;
+      white-space: nowrap;
+    }
+
+    .trend-status svg {
+      width: 15px;
+      height: 15px;
+      flex: 0 0 auto;
+      stroke: currentColor;
+      fill: none;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 27px;
+      font-weight: 650;
+      letter-spacing: -.03em;
+      line-height: 1.15;
+    }
+
+    .gap {
+      flex: 0 0 auto;
+      color: var(--bad);
+      font-size: 14px;
+      font-weight: 650;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .focus-copy {
+      margin: 7px 0 0;
+      color: var(--secondary);
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    .trend-note {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin-top: 14px;
+      padding: 12px 0 14px;
+      border-top: 1px solid var(--separator);
+      color: var(--secondary);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .trend-mark {
+      width: 16px;
+      height: 16px;
+      flex: 0 0 auto;
+      margin-top: 1px;
+      stroke: var(--bad);
+      stroke-width: 1.8;
+      fill: none;
+    }
+
+    .trend-note strong {
+      color: var(--bad);
+      font-weight: 650;
+    }
+
+    .card-link {
+      display: flex;
+      min-height: 52px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-top: 1px solid var(--separator);
+      color: var(--accent);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .card-link svg {
+      width: 16px;
+      height: 16px;
+      flex: 0 0 auto;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      fill: none;
+      transition: transform 160ms ease;
+    }
+
+    .card-link:hover svg { transform: translateX(3px); }
+
+    .details-card { padding: 0 16px; }
+
+    .detail-row {
+      display: flex;
+      min-height: 78px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .detail-copy { min-width: 0; }
+
+    .detail-label {
+      margin: 0;
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    .detail-hint {
+      margin: 4px 0 0;
+      color: var(--secondary);
+      font-size: 12px;
+      line-height: 1.35;
+    }
+
+    .detail-value {
+      display: flex;
+      flex: 0 0 auto;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 3px;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .detail-value strong {
+      color: var(--text);
+      font-size: 17px;
+      font-weight: 650;
+      line-height: 1.2;
+    }
+
+    .detail-value .slower {
+      color: var(--bad);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .detail-value .transition-gap { color: var(--warning); }
+    .detail-divider { border-top: 1px solid var(--separator); }
+
+    .details-card > .card-link { min-height: 52px; }
+
+    .section-heading {
+      margin: 24px 0 10px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .055em;
+      line-height: 1.4;
+      text-transform: uppercase;
+    }
+
+    .explore-card { padding: 0 16px; }
+
+    .explore-link {
+      display: flex;
+      min-height: 68px;
+      align-items: center;
+      gap: 12px;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .explore-link + .explore-link { border-top: 1px solid var(--separator); }
+
+    .explore-icon {
+      display: grid;
+      width: 36px;
+      height: 36px;
+      flex: 0 0 auto;
+      place-items: center;
+      border-radius: 11px;
+      background: var(--background);
+      color: var(--accent);
+    }
+
+    .explore-icon svg {
+      width: 19px;
+      height: 19px;
+      stroke: currentColor;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+    }
+
+    .explore-copy { min-width: 0; flex: 1; }
+
+    .explore-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    .explore-description {
+      margin: 3px 0 0;
+      color: var(--secondary);
+      font-size: 12px;
+      line-height: 1.35;
+    }
+
+    .explore-chevron {
+      width: 16px;
+      height: 16px;
+      flex: 0 0 auto;
+      stroke: var(--muted);
+      stroke-width: 1.8;
+      fill: none;
+      transition: transform 160ms ease;
+    }
+
+    .explore-link:hover .explore-chevron { transform: translateX(3px); }
+
+    .card-link:focus-visible,
+    .explore-link:focus-visible,
+    .tab:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .tab-bar {
+      position: fixed;
+      z-index: 2;
+      right: 0;
+      bottom: 0;
+      left: 50%;
+      display: flex;
+      width: 100%;
+      max-width: 390px;
+      justify-content: space-around;
+      transform: translateX(-50%);
+      border-top: 1px solid var(--separator);
+      background: var(--surface);
+      padding: 5px 12px calc(5px + env(safe-area-inset-bottom));
+    }
+
+    .tab {
+      display: flex;
+      min-width: 76px;
+      min-height: 50px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.2;
+      text-decoration: none;
+    }
+
+    .tab svg {
+      width: 19px;
+      height: 19px;
+      stroke: currentColor;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+    }
+
+    .tab[aria-current="page"] {
+      color: var(--accent);
+      font-weight: 650;
+    }
+
+    .card-link:focus-visible { outline-offset: -2px; }
+
+    @media (max-width: 350px) {
+      main { padding-right: 16px; padding-left: 16px; }
+      .card { padding-right: 15px; padding-left: 15px; }
+      .focus-card { padding-left: 18px; }
+      .tab { min-width: 68px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
 </head>
-
 <body>
-    <main class="container">
-        <header>
-            <span class="badge">UI/UX Design Assignment</span>
-            <h1>aarohan-AI</h1>
-            <p class="subtitle">Select a screen below to preview the interactive prototype.</p>
-        </header>
+  <div class="app">
+    <main>
+      <header>
+        <p class="eyebrow">Yesterday · Race review</p>
+        <h1>Race review</h1>
+        <p class="subtitle">HYROX singles · Men 35–39</p>
+      </header>
 
-        <section class="grid">
-            <a class="card" href="./morning-after-summary.html">
-                <div>
-                    <div class="card-title">Morning After Summary</div>
-                    <div class="card-desc">Daily overview and post-session insights screen.</div>
-                </div>
-                <span class="arrow">&rarr;</span>
-            </a>
+      <section class="card focus-card" aria-labelledby="focus-heading">
+        <div class="priority-topline">
+          <p class="eyebrow">Start here</p>
+          <span class="trend-status">
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M2 12 6 8l3 2 5-6"></path>
+              <path d="M10 4h4v4"></path>
+            </svg>
+            Worsening
+          </span>
+        </div>
+        <div class="focus-heading">
+          <h2 id="focus-heading">Wall Balls</h2>
+          <span class="gap">+1:14 slower</span>
+        </div>
+        <p class="focus-copy">100 reps · 7:12 vs 5:58 age-group median</p>
+        <div class="trend-note">
+          <svg class="trend-mark" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M2 12 6 8l3 2 5-6"></path>
+            <path d="M10 4h4v4"></path>
+          </svg>
+          <span>Slower in each of the last five races. <strong>+52 sec from first to last.</strong></span>
+        </div>
+        <a class="card-link" href="./next-focus.html">
+          <span>Why Wall Balls comes first</span>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 4 6 6-6 6"></path></svg>
+        </a>
+      </section>
 
-            <a class="card" href="./next-focus.html">
-                <div>
-                    <div class="card-title">Next Focus</div>
-                    <div class="card-desc">Upcoming priority tasks and recommended focus areas.</div>
-                </div>
-                <span class="arrow">&rarr;</span>
-            </a>
+      <section class="card details-card" aria-label="Race details">
+        <div class="detail-row">
+          <div class="detail-copy">
+            <p class="detail-label">Finish time</p>
+            <p class="detail-hint">Age-group median · 1:18:54</p>
+          </div>
+          <div class="detail-value">
+            <strong>1:22:23</strong>
+            <span class="slower">+3:29 slower</span>
+          </div>
+        </div>
+        <div class="detail-divider"></div>
+        <div class="detail-row">
+          <div class="detail-copy">
+            <p class="detail-label">Time between stations</p>
+            <p class="detail-hint">Largest gap · no individual splits</p>
+          </div>
+          <div class="detail-value">
+            <strong class="transition-gap">+1:20</strong>
+            <span class="detail-hint">vs median</span>
+          </div>
+        </div>
+        <a class="card-link" href="./morning-after-summary.html">
+          <span>View full race summary</span>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 4 6 6-6 6"></path></svg>
+        </a>
+      </section>
 
-            <a class="card" href="./station-trends.html">
-                <div>
-                    <div class="card-title">Station Trends</div>
-                    <div class="card-desc">Performance metrics and historical station analytics.</div>
-                </div>
-                <span class="arrow">&rarr;</span>
-            </a>
-        </section>
+      <h2 class="section-heading">Explore the review</h2>
+      <nav class="card explore-card" aria-label="Explore the race review">
+        <a class="explore-link" href="./station-trends.html">
+          <span class="explore-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16m-13-4 4-4 3 2 5-6"></path></svg>
+          </span>
+          <span class="explore-copy">
+            <span class="explore-title">Station trends</span>
+            <span class="explore-description">Compare Wall Balls and Sled Push over five races.</span>
+          </span>
+          <svg class="explore-chevron" viewBox="0 0 20 20" aria-hidden="true"><path d="m7 4 6 6-6 6"></path></svg>
+        </a>
+        <a class="explore-link" href="./next-focus.html">
+          <span class="explore-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="3"></circle><path d="M12 2v2m10 8h-2"></path></svg>
+          </span>
+          <span class="explore-copy">
+            <span class="explore-title">Next focus</span>
+            <span class="explore-description">See the evidence behind the first priority.</span>
+          </span>
+          <svg class="explore-chevron" viewBox="0 0 20 20" aria-hidden="true"><path d="m7 4 6 6-6 6"></path></svg>
+        </a>
+      </nav>
     </main>
-</body>
 
+    <nav class="tab-bar" aria-label="Main navigation">
+      <a class="tab" href="./index.html" aria-current="page">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4m1 1h12l-2 4 2 4H6"></path></svg>
+        <span>Race</span>
+      </a>
+      <a class="tab" href="./station-trends.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h16m-13-4 4-4 3 2 5-6"></path></svg>
+        <span>Trends</span>
+      </a>
+      <a class="tab" href="./next-focus.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="3"></circle><path d="M12 2v2m10 8h-2"></path></svg>
+        <span>Focus</span>
+      </a>
+    </nav>
+  </div>
+</body>
 </html>
